@@ -10,13 +10,13 @@ Home, Programs, About, Contact, Calendar, Register, Parent Guide, Racing Teams, 
 - **About, mission:** The club may treat this as its official statement. Ask Maru Urban or Rosa Lamela to approve it.
 - **Racing Teams, FAQ:** "Use the inquiry form below" now says "Contact us". That page has no form.
 
-I did not change dates, prices or season wording. Those wait for your decision on problem 1 in the report.
+Season wording now comes from `lib/seasons.ts`. No price changed.
 
 ## Not edited
 
-- **The club's own text:** Youth Sailing, Winter Camp, Giving, Adult Sailing, Camp Policies. Notes in the code say to use it as written, and the Giving document says "Do not edit, reword or shorten it". Send the club the suggestions below.
+- **The club's own text:** Youth Sailing, Winter Camp, Giving, Adult Sailing, Camp Policies. Two exceptions on Winter Camp: "Session 3" now says "Both sessions", and the dated text changes after a session ends. Notes in the code say to use it as written, and the Giving document says "Do not edit, reword or shorten it". Send the club the suggestions below.
 - **Legal and required text:** Privacy, Terms, Accessibility, and the footer disclosures.
-- **The sample story:** It quotes a real person. Rewriting the quote would put new words in their mouth. The report suggests removing the page.
+- **The sample story:** Removed.
 
 ## Suggestions for the club
 
@@ -29,5 +29,4 @@ I did not change dates, prices or season wording. Those wait for your decision o
 | Youth, Windsurfing | Fast, active, and endlessly fun, windsurfing is a favorite for kids and teens who want something different — before, during, or after Opti sailing. | Kids and teens can windsurf before, during or after Opti sailing. |
 | Youth, Discover Windsurfing | For those kids who want to find out if fun, fast and exciting on the water is for them. This class is for those sailors trying windsurfing for the first time. | A first class for kids who have never tried windsurfing. |
 | Youth, Wing Foiling | An exciting new addition to our program. Wing foiling offers speed, control, and a real sense of flight above the water — perfect for active sailors and newcomers alike. | New this season. The board lifts above the water on a foil. Newcomers are welcome. |
-| Winter, sessions | Session 3 | Both sessions |
 | Giving, mission | Expanding access and opportunity in sailing and racing for people of every age and background — fostering excellence and character on and off the water. | We open sailing and racing to people of every age and background. |

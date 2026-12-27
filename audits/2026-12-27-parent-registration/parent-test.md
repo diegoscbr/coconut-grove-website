@@ -4,7 +4,7 @@ Run this with five parents who have never used the site. Test one parent at a ti
 
 ## Set up
 
-- Use the version you plan to ship, set to a date when a season is open. The prototype link "mid-season (Oct 15)" works on your own network. Clubspot shows its real status, so tell parents to stop there.
+- Run this when weekly lessons are open for registration. Until then, tasks 1 and 2 work with the fall list, but task 3 ends at the contact page.
 - Do not explain the site. Do not point. If they ask for help, say "What would you do if I weren't here?"
 - Ask them to say what they are thinking. Write down their words.
 - Do not record names or children's details.

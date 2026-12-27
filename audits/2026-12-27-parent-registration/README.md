@@ -1,7 +1,35 @@
 # Audit: a parent registering a child on a phone
 
 Date: December 27, 2026. Path: Home, Register, Youth Sailing or Winter Camp, Clubspot.
-Status: **unproven with parents.** Nobody outside this project has tested the fixes yet. [The parent test](parent-test.md) is ready to run.
+Status: **built, but unproven with parents.** Nobody outside this project has tested the fixes yet. [The parent test](parent-test.md) is ready to run.
+
+## What was built
+
+The sections after this one describe the site before the fixes, at commit `24445c8`. File and line references point there.
+
+![Home, Register, Youth Sailing and Winter Camp on a phone after the fixes](shots/0-after.jpg)
+
+| Problem | Fix | Where |
+| --- | --- | --- |
+| 1. Typed season text | One season file. Ended seasons leave every page within about an hour, without a deploy. | `lib/seasons.ts` |
+| 2. Winter Camp hidden | Linked from Home, Register, the menus and the footer while a session is open. Register is in both menus. | `registerRoutes`, `homeSeasonNotes`, `campLink` |
+| 3. Give covers Register | One bar with both. It hides near a page Register button. | `StickyCTA.tsx` |
+| 4. Youth page order | Age picker and program list first. Ages live with the programs. | `ProgramFinder.tsx`, `lib/youthPrograms.ts` |
+| 5. Site and Clubspot disagree | **Still open.** Only the club can edit Clubspot. "Session 3" now says "Both sessions" on the site. | See "Ask the club" |
+| 6. Contrast | Darker rust for text on light sections. Darker Home video. | `--rust-text` in `globals.css` |
+| 7. Menu, video, header | Focus stays in the menu. The video has a pause button. Pages fit 320 pixels. | `SiteScripts.tsx`, `HeroVideo.tsx` |
+| Type sizes | Six sizes below 36 pixels, plus the large headline. | `--text-*` in `globals.css` |
+
+**Checked on the built site**, at three dates: October 15, December 27 and January 5.
+
+- axe-core found 0 WCAG 2.2 A or AA violations in 52 checks. These cover all 16 pages at phone and desktop width.
+- Register was reachable at all 2,039 phone scroll positions, and Give never covered it. Give was reachable at 84% of positions today and 67% in mid-season. The prototype measured 83%. The drop comes from the 12 Register buttons in the program list.
+- Text over the Home video measures at least 4.8 to 1.
+- The December 27 pages contain no link to the closed fall registration.
+
+**To close a season early**, add `registrationClosed: true` to it in `lib/seasons.ts`. **To add the next season**, that file needs a new record and the Youth page needs the club's new programs and prices.
+
+**Between seasons**, the youth button says "Ask about the next season" and opens the contact page. The fall letter from Rosa Lamela is hidden, because it talks about "this fall". Decision 2 can change both.
 
 ## Verdict
 
@@ -148,6 +176,8 @@ Shortest possible scroll, in pixels, until the program, price and Register butto
 
 ### Run the prototypes
 
+The prototypes change the old pages, so check out commit `24445c8` first.
+
 ```bash
 npm run build && npm start
 node audits/2026-12-27-parent-registration/prototypes/serve.mjs   # in a second terminal
@@ -182,7 +212,7 @@ I read these after writing the findings.
 | 2 | What does the site promote between seasons? | "Ask about the next season" creates emails for staff. A waitlist needs a tool. The next season's dates need early planning. The prototype uses the first as a placeholder. | The club |
 | 3 | Who marks registration open or closed? | You, on request. Or the club, through a tool they can edit, which costs you build time. | You and the club |
 | 4 | Is the darker video acceptable? | Darker video keeps the footage. A solid panel behind the text keeps the video bright but covers part of it. | You |
-| 5 | Keep `/calendar/sample-story`? | It is a public page with a quote credited to Maru Urban, race results, and the words "placeholder image". Remove it, or have Maru approve it. I suggest removing it. | You, then Maru |
+| 5 | Keep `/calendar/sample-story`? | **Decided: removed.** The old address now goes to the calendar. | Done |
 
 ## Ask the club
 
