@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { REGISTER_CONTENT } from "@/lib/content/register";
+import { RegisterCta } from "@/components/RegisterCta";
+import { REGISTER_CONTENT, registerRoutes } from "@/lib/content/register";
 import { noArrow } from "@/lib/label";
 
 export const metadata: Metadata = REGISTER_CONTENT.seo;
 
 export default function RegisterPage() {
-  const { hero, routes, help } = REGISTER_CONTENT;
+  const { hero, help } = REGISTER_CONTENT;
 
   return (
     <>
@@ -24,8 +25,8 @@ export default function RegisterPage() {
 
       <section className="panel">
         <div className="container">
-          <div className="register-grid">
-            {routes.map((route) => (
+          <div className="register-grid" id="choices">
+            {registerRoutes().map((route) => (
               <div key={route.title} className="register-card">
                 <p className="register-eyebrow">{route.eyebrow}</p>
                 <h2 className="register-title">{route.title}</h2>
@@ -38,23 +39,16 @@ export default function RegisterPage() {
                     <dt>Season</dt>
                     <dd>{route.season}</dd>
                   </div>
+                  {route.cost ? (
+                    <div>
+                      <dt>Cost</dt>
+                      <dd>{route.cost}</dd>
+                    </div>
+                  ) : null}
                 </dl>
                 <p className="register-body">{route.body}</p>
                 <div className="register-actions">
-                  {route.external ? (
-                    <a
-                      href={route.ctaHref}
-                      className="btn-primary"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {noArrow(route.ctaLabel)}
-                    </a>
-                  ) : (
-                    <Link href={route.ctaHref} className="btn-primary">
-                      {noArrow(route.ctaLabel)}
-                    </Link>
-                  )}
+                  <RegisterCta cta={route.cta} className="btn-primary" />
                   <Link href={route.detailHref} className="register-detail">
                     {route.detailLabel}
                   </Link>

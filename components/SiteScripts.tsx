@@ -14,14 +14,23 @@ export function SiteScripts() {
 
   useEffect(() => {
     const drawer = document.getElementById("mobile-drawer");
-    const openBtn = document.querySelector('[data-action="open-drawer"]');
-    const closeBtn = document.querySelector('[data-action="close-drawer"]');
+    const openBtn = document.querySelector<HTMLElement>('[data-action="open-drawer"]');
+    const closeBtn = document.querySelector<HTMLElement>('[data-action="close-drawer"]');
+    const behind = document.querySelectorAll<HTMLElement>(
+      ".skip-link, .topnav, #main, .site-footer, .mobile-sticky-cta",
+    );
 
     const setDrawer = (open: boolean) => {
-      if (!drawer) return;
+      if (!drawer || drawer.classList.contains("open") === open) return;
       drawer.classList.toggle("open", open);
       drawer.setAttribute("aria-hidden", open ? "false" : "true");
       document.body.style.overflow = open ? "hidden" : "";
+      // Keep Tab inside the menu, and return focus to the menu button on close.
+      openBtn?.setAttribute("aria-expanded", String(open));
+      behind.forEach((el) => {
+        el.inert = open;
+      });
+      (open ? closeBtn : openBtn)?.focus();
     };
 
     const onOpen = () => setDrawer(true);
@@ -74,6 +83,7 @@ export function SiteScripts() {
 
 
     return () => {
+      setDrawer(false);
       openBtn?.removeEventListener("click", onOpen);
       closeBtn?.removeEventListener("click", onClose);
       drawerLinks.forEach((link) => link.removeEventListener("click", onClose));

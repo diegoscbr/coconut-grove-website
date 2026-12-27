@@ -1,5 +1,6 @@
 // Home page content — exact copy ported from prototype/index.html.
 // Single source of truth — edit this file to change the page's copy.
+import { FALL, canRegister, fallLine, formatDates, openCampSessions } from "@/lib/seasons";
 import type { AnnouncementData } from "@/components/AnnouncementBanner";
 
 export const HOME_CONTENT = {
@@ -21,7 +22,6 @@ export const HOME_CONTENT = {
     // carries all three routes and survives a season change.
     ctaLabel: "Register",
     ctaHref: "/register",
-    ctaNote: "Fall youth season runs through December 13 · Adult courses year-round",
     ctaSecondaryLabel: "Sail with us",
     ctaSecondaryHref: "/contact",
     posterUrl: "/assets/hero-poster.jpg",
@@ -95,3 +95,22 @@ export const HOME_CONTENT = {
 };
 
 export type HomeContent = typeof HOME_CONTENT;
+
+/** What is open today, shown beside the hero buttons. */
+export function homeSeasonNotes(now: number = Date.now()): { text: string; href: string }[] {
+  const sessions = openCampSessions(now);
+  return [
+    ...(canRegister(FALL, now)
+      ? [{ text: fallLine(now), href: "/programs/camps-coaching" }]
+      : []),
+    ...(sessions.length
+      ? [
+          {
+            text: `Winter Break Camp: ${sessions.map(formatDates).join(" and ")}`,
+            href: "/winter-camp",
+          },
+        ]
+      : []),
+    { text: "Adult courses year-round", href: "/programs/adult-sailing" },
+  ];
+}
