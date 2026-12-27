@@ -1,5 +1,4 @@
 import { toPlayableVideoUrl } from "@/lib/video";
-import { HeroVideo } from "@/components/HeroVideo";
 import { noArrow } from "@/lib/label";
 
 export type HeroData = {
@@ -35,8 +34,23 @@ export function Hero({
 
   return (
     <section className="hero" aria-labelledby="hero-h">
+      {/* Shown instead of the video when a visitor asks for reduced motion. */}
+      {posterUrl && (
+        <div className="hero-still" style={{ backgroundImage: `url(${posterUrl})` }} />
+      )}
       {videoUrl && (
-        <HeroVideo src={videoUrl} poster={posterUrl} />
+        <video
+          className="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={posterUrl}
+          aria-hidden="true"
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
       )}
       <div className="hero-inner">
         <div>
