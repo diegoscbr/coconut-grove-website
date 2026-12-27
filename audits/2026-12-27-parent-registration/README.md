@@ -16,8 +16,8 @@ The sections after this one describe the site before the fixes, at commit `24445
 | 3. Give covers Register | One bar with both. It hides near a page Register button. | `StickyCTA.tsx` |
 | 4. Youth page order | Age picker and program list first. Ages live with the programs. | `ProgramFinder.tsx`, `lib/youthPrograms.ts` |
 | 5. Site and Clubspot disagree | **Still open.** Only the club can edit Clubspot. "Session 3" now says "Both sessions" on the site. | See "Ask the club" |
-| 6. Contrast | Darker rust for text on light sections. Darker Home video. | `--rust-text` in `globals.css` |
-| 7. Menu, video, header | Focus stays in the menu. The video has a pause button. Pages fit 320 pixels. | `SiteScripts.tsx`, `HeroVideo.tsx` |
+| 6. Contrast | Accents are now blue instead of rust, with one shade for light sections and one for dark. Darker Home video. | `--accent` in `globals.css` |
+| 7. Menu, video, header | Focus stays in the menu. Pages fit 320 pixels. The video pause button was built, then removed at the owner's request, so WCAG 2.2.2 is not met on Home. | `SiteScripts.tsx` |
 | Type sizes | Six sizes below 36 pixels, plus the large headline. | `--text-*` in `globals.css` |
 
 **Checked on the built site**, at three dates: October 15, December 27 and January 5.
