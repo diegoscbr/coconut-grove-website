@@ -38,7 +38,6 @@ Site: <http://localhost:3000>. `npm run build` must stay green before pushing.
 | `/programs/adult-sailing` | `lib/content/adultSailing.ts` | programs/adult-sailing.html |
 | `/youth-regattas` | `lib/content/youthRegattas.ts` | youth-regattas.html |
 | `/calendar` | `lib/content/calendar.ts` | calendar/index.html |
-| `/calendar/sample-story` | `lib/content/sampleStory.ts` | calendar/sample-story.html |
 | `/giving` | `lib/content/giving.ts` | giving.html |
 | `/contact` | `lib/content/contact.ts` | contact.html |
 

@@ -7,7 +7,7 @@ export const PROGRAMS_INDEX_CONTENT = {
     breadcrumbCurrent: "Programs",
     headline: "Three ways to sail with us",
     subhead:
-      "From a first time on the water to international competition, three programs cover every level of the CGSC pathway, taught by the same coaches, on the same Bay.",
+      "Our three programs cover every level, from a first time on the water to international competition. The same coaching staff teaches all three.",
     locationChip: "Biscayne Bay · Coconut Grove",
   },
   cards: {
@@ -17,21 +17,21 @@ export const PROGRAMS_INDEX_CONTENT = {
         mediaClass: "adult",
         eyebrow: "No racing required",
         title: "Adult Sailing",
-        line: "Get on the water, build the skill, no pressure. Weekly sessions for adults of all levels. Bring you; we'll bring the boat.",
+        line: "Weekly sessions for adults of all levels. Beginners are welcome, and we supply the boat.",
       },
       {
         href: "/programs/race-team",
         mediaClass: "race",
-        eyebrow: "The new chapter",
+        eyebrow: "Competitive youth sailing",
         title: "Racing Teams",
-        line: "The competitive pipeline, junior to high performance. Director-led by Maru Urban. Discover, Develop, Race, Beyond.",
+        line: "Racing for juniors through high performance sailors, directed by Maru Urban. The stages are Discover, Develop, Race and Beyond.",
       },
       {
         href: "/programs/camps-coaching",
         mediaClass: "camps",
-        eyebrow: "Fall enrollment open",
+        eyebrow: "Ages 6 and up",
         title: "Youth Sailing",
-        line: "Holiday camps, discovery weeks, private coaching. The entry point, and the way to keep sailing through every break.",
+        line: "Holiday camps, discovery weeks and private coaching. New young sailors start here, and camps run during school breaks.",
       },
     ],
   },
@@ -39,18 +39,18 @@ export const PROGRAMS_INDEX_CONTENT = {
     eyebrow: "Where do you fit?",
     headline: "The CGSC pathway.",
     prose1:
-      "All three programs feed the same pathway: **Discover, Develop, Race, Beyond.** Youth Sailing and Adult Sailing are entry points; Racing Teams is the competitive ladder; the High Performance Center is the apex.",
+      "The stages are **Discover, Develop, Race and Beyond.** New sailors start in Youth Sailing or Adult Sailing. Sailors who want to compete join the Racing Teams. The High Performance Center is the top level.",
     prose2:
-      "Wherever you start, the same coaches see you all the way up. **No re-onboarding, no switching languages.** The next rung is always one practice away.",
-    ctaLabel: "See the Pathway visualization →",
+      "The same coaches work with you at every stage, **so you don't start over when you move up.**",
+    ctaLabel: "See the pathway →",
     ctaHref: "/programs/race-team#pathway",
   },
   coaches: {
     eyebrow: "The same coaches, every program",
-    headline: "Continuity is the point.",
+    headline: "You keep the same coaches.",
     subPre:
       "We don't rotate coaches by program. The staff that runs Racing Teams also coaches the High Performance Center and the adult classes. ",
-    subEm: "Wherever you enter, you stay with the same people.",
+    subEm: "You stay with them as you move up.",
     people: [
       { name: "Maru Urban", role: "Director · Sailing Performance & Development" },
       { name: "Steve Mitchell", role: "High Performance Lead" },
@@ -63,7 +63,7 @@ export const PROGRAMS_INDEX_CONTENT = {
   inquiry: {
     eyebrow: "Not sure which program?",
     headline: "We'll help you figure it out.",
-    sub: "Tell us about the sailor: age, experience, what you're after. A coach will be in touch within two days with a suggested entry point.",
+    sub: "Tell us the sailor's age, experience and goals. A coach will reply within two days and suggest a program.",
     ctaLabel: "Inquire →",
     ctaHref: "/contact",
     // Punch list P1/P2 — the parent guide answers the credential and

@@ -1,4 +1,4 @@
-import { HOME_CONTENT } from "@/lib/content/home";
+import { HOME_CONTENT, homeSeasonNotes } from "@/lib/content/home";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { Hero } from "@/components/Hero";
 import { Rich } from "@/components/Rich";
@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <>
       <AnnouncementBanner announcement={announcement} />
-      <Hero hero={hero} />
+      <Hero hero={hero} notes={homeSeasonNotes()} />
 
       {/* Programs · 3-up */}
       <section className="panel">

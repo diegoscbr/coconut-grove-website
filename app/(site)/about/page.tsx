@@ -7,7 +7,7 @@ import { noArrow } from "@/lib/label";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet the coaches, heritage, and mission of the Coconut Grove Sailing Club Instructional Center on Biscayne Bay.",
+    "Meet the coaches and read the history and mission of the Coconut Grove Sailing Club Instructional Center on Biscayne Bay.",
 };
 
 export default function AboutPage() {

@@ -1,5 +1,6 @@
 // Home page content — exact copy ported from prototype/index.html.
 // Single source of truth — edit this file to change the page's copy.
+import { FALL, canRegister, fallLine, formatDates, openCampSessions } from "@/lib/seasons";
 import type { AnnouncementData } from "@/components/AnnouncementBanner";
 
 export const HOME_CONTENT = {
@@ -11,7 +12,7 @@ export const HOME_CONTENT = {
     headlineLines: ["The", "Instructional", "Center"],
     modifier: "A 501(c)(3) nonprofit · Open to every sailor",
     subhead:
-      "Carrying Coconut Grove's sailing legacy forward, from a first lesson on Biscayne Bay to an international racing campaign.",
+      "We teach children and adults to sail on Biscayne Bay. Beginners are welcome, and our racing teams compete internationally.",
     subheadEmphasis: "Eighty years of sailing, open to all.",
     // Punch list S1: registration leads, contact drops to secondary.
     // Punch list S1, closed 2026-10-11. The interim pointed at /programs
@@ -21,7 +22,6 @@ export const HOME_CONTENT = {
     // carries all three routes and survives a season change.
     ctaLabel: "Register",
     ctaHref: "/register",
-    ctaNote: "Fall youth season runs through December 13 · Adult courses year-round",
     ctaSecondaryLabel: "Sail with us",
     ctaSecondaryHref: "/contact",
     posterUrl: "/assets/hero-poster.jpg",
@@ -30,36 +30,36 @@ export const HOME_CONTENT = {
   programs: {
     eyebrow: "Programs",
     headline: "Three ways to sail with us.",
-    sub: "From a first lesson to international competition: year-round programs for youth and adults alike, taught by the same coaches, on the same Bay.",
+    sub: "Our youth and adult programs run all year on Biscayne Bay. The same coaching staff teaches all three.",
     cards: [
       {
         href: "/programs/camps-coaching",
         mediaClass: "camps",
         title: "Youth Sailing",
-        line: "Year-round training and seasonal camps. The on-ramp for every young sailor, from the first time on the water up.",
+        line: "Year-round lessons and seasonal camps for ages 6 and up. Beginners are welcome.",
       },
       {
         href: "/programs/race-team",
         mediaClass: "race",
         title: "Racing Teams",
-        line: "The next chapter: our competitive pipeline, from junior fleets to high performance. Private coaching lives here too.",
+        line: "Teams for sailors ages 10 to 18 who want to compete. Entry is by tryout. We offer private coaching here too.",
       },
       {
         href: "/programs/adult-sailing",
         mediaClass: "adult",
         title: "Adult Sailing",
-        line: "Get on the water. Build the skill, no racing required. The parallel track for adults.",
+        line: "Learn to sail, or build on what you already know. No racing required.",
       },
     ],
   },
   pathway: {
     tag: "For our youth race team",
     eyebrow: "The Pathway",
-    headline: "Four rungs. One ladder.",
+    headline: "Four stages for young racers.",
     prose1:
-      "**Discover. Develop. Race. Beyond.** Every young racer on the team follows the same ladder. Racing Teams is the spine, the High Performance Center the apex.",
+      "The stages are **Discover, Develop, Race and Beyond.** Every young racer on the team follows the same pathway. The High Performance Center is the top level.",
     prose2:
-      "See where a sailor starts, where they'd be in three years, and where the ladder leads after that.",
+      "See the ages for each stage, what sailors learn, and what comes after the program.",
     ctaLabel: "Explore the Pathway →",
     ctaHref: "/programs/race-team#pathway",
     offRampPre: "Sailing as an adult? ",
@@ -70,9 +70,9 @@ export const HOME_CONTENT = {
     eyebrow: "About",
     headline: "Eighty years on Biscayne Bay.",
     prose1:
-      "Founded in **1946** by a small group of passionate Miami sailors, CGSC has been the training ground for South Florida sailors at every level for the better part of a century.",
+      "A small group of Miami sailors founded CGSC in **1946**. South Florida sailors of every level have trained here for 80 years.",
     prose2:
-      "The Instructional Center is the next chapter. **The same standards, deeper coaching, a broader ladder**, from first sail to Olympic campaign.",
+      "The Instructional Center is the club's sailing school. **We teach first-time sailors and coach racers up to Olympic campaigns.**",
     // Punch list Y4: this reach figure was buried in Rosa's signed letter on
     // /programs/camps-coaching. Surfaced here. The letter keeps its own copy —
     // removing that sentence leaves "keep that going" with no antecedent.
@@ -84,7 +84,7 @@ export const HOME_CONTENT = {
   leadership: {
     eyebrow: "Leadership",
     headline: "The team behind the Center.",
-    sub: "Day to day, the Instructional Center is led by two people who set the standard on and off the water.",
+    sub: "Two directors run the Instructional Center day to day.",
     people: [
       { name: "Maru Urban", role: "Director of Sailing Performance & Development" },
       { name: "Rosa Lamela", role: "Director of Programs & Development" },
@@ -95,3 +95,22 @@ export const HOME_CONTENT = {
 };
 
 export type HomeContent = typeof HOME_CONTENT;
+
+/** What is open today, shown beside the hero buttons. */
+export function homeSeasonNotes(now: number = Date.now()): { text: string; href: string }[] {
+  const sessions = openCampSessions(now);
+  return [
+    ...(canRegister(FALL, now)
+      ? [{ text: fallLine(now), href: "/programs/camps-coaching" }]
+      : []),
+    ...(sessions.length
+      ? [
+          {
+            text: `Winter Break Camp: ${sessions.map(formatDates).join(" and ")}`,
+            href: "/winter-camp",
+          },
+        ]
+      : []),
+    { text: "Adult courses year-round", href: "/programs/adult-sailing" },
+  ];
+}
