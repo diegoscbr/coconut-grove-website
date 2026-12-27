@@ -143,23 +143,23 @@ export const PARENT_GUIDE_CONTENT = {
     breadcrumbCurrent: "Parent Guide",
     headline: "A Parent's Guide",
     subhead:
-      "The questions parents ask us first, answered in one place, with every program side by side.",
+      "Answers to the questions parents ask us first, and one table that compares every program.",
     locationChip: "Biscayne Bay · Coconut Grove",
   },
   intro: {
     eyebrow: "Before the first day",
     headline: "Who is teaching, and how we keep it safe.",
     prose: [
-      "Handing your child a boat is a big ask, and most families want the same two things settled before anything else: who is doing the teaching, and what happens on the water.",
-      "As a **US Sailing Accredited School**, the CGSC Instructional Center holds every course to the highest national standards for safety, instruction and seamanship. Our instructors are **US Sailing certified**, and they teach with the patience and care of people who remember their own first day at the helm.",
-      "**Every sailor wears a US Coast Guard approved life jacket whenever they are on the water.** That applies to every program on this page, every session, without exception.",
+      "Most families ask two things first: who does the teaching, and what happens on the water.",
+      "The CGSC Instructional Center is a **US Sailing Accredited School**. We hold every course to the highest national standards for safety, instruction and seamanship. Our instructors are **US Sailing certified**.",
+      "**Every sailor wears a US Coast Guard approved life jacket whenever they are on the water.** That applies to every session of every program on this page.",
       "Sending a child to camp? The [camp policies](/camp-policies) cover a typical day, what to pack, drop-off and pickup, weather and refunds.",
     ],
   },
   comparison: {
     eyebrow: "Every program, side by side",
     headline: "Ages, days and fees.",
-    lead: "One table for the whole fall season, so you can compare without opening ten pages. Programs with more than one schedule option show a fee range; the exact options are on each program's section of the youth sailing page.",
+    lead: "This table covers the whole fall season. Programs with more than one schedule show a fee range. The youth sailing page lists the exact options.",
     columns: ["Program", "Ages", "Days / week", "Member", "Non-Member"],
     rows: buildComparison(),
     footnotes: [
@@ -173,7 +173,7 @@ export const PARENT_GUIDE_CONTENT = {
     eyebrow: "Ready when you are",
     headline: "Register, or just ask.",
     prose:
-      "If you know which program fits, registration is open now. If you are not sure, tell us your sailor's age and what they are curious about and we will point you at the right fit.",
+      "If you know which program fits, registration is open now. If you are not sure, tell us your sailor's age and interests and we will suggest one.",
     registerLabel: "Register for fall youth sailing →",
     contactName: "Rosa Lamela",
     contactRole: "Director of Programs & Development",

@@ -42,7 +42,7 @@ export const REGISTER_CONTENT = {
     breadcrumbCurrent: "Register",
     headline: "Register",
     subhead:
-      "Three ways to sail with us. Pick the one that fits, or tell us about the sailor and we will point you at it.",
+      "Choose one of our three programs. If you're not sure, tell us about the sailor and we'll suggest one.",
     locationChip: "Biscayne Bay · Coconut Grove",
   },
   routes: [
@@ -79,7 +79,7 @@ export const REGISTER_CONTENT = {
       // compete. Entry is by tryout". The tryout is why there is no checkout.
       who: "Ages 10 to 18, entry by tryout",
       season: "Teams run on their own season",
-      body: "Entry is by tryout rather than checkout, and there is an open practice each season so a sailor can come sail with the team before committing. Tell us about them and a coach will take it from there.",
+      body: "Entry is by tryout. We hold an open practice each season, so a sailor can sail with the team before committing. Tell us about the sailor and a coach will reply.",
       ctaLabel: "Talk to a coach →",
       ctaHref: "/contact",
       external: false,
@@ -91,7 +91,7 @@ export const REGISTER_CONTENT = {
     eyebrow: "Not sure which?",
     headline: "Start with the comparison table.",
     prose:
-      "The parent guide puts every youth program side by side (ages, days per week and fees in one table), along with how we handle safety and who does the teaching.",
+      "The parent guide has one table with the ages, days per week and fees for every youth program. It also covers safety and who does the teaching.",
     ctaLabel: "Read the parent guide →",
     ctaHref: "/programs/parent-guide",
     policiesPre: "Registering for camp? Read the ",
