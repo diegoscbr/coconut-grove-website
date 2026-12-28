@@ -427,13 +427,12 @@ button { font: inherit; cursor: pointer; }
   border-bottom: 1px solid rgba(255, 255, 255, 0.45);
 }
 .hero-cta-secondary:hover { border-bottom-color: var(--white); }
-.hero-cta-note {
-  margin: 0;
-  font-family: var(--body);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--light-blue-soft);
-  max-width: 34ch;
+.hero-cta-note { list-style: none; margin: 0; padding: 0; color: var(--white); font-size: 15px; }
+.hero-cta-note a {
+  display: inline-block;
+  padding: 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Compact hero — interior pages (Mouratoglou pattern: smaller, no video) */

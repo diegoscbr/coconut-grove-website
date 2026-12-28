@@ -4,43 +4,47 @@ import {
   WINTER_CAMP_CONTENT,
   WINTER_CAMP_LAST_UPDATED,
   formatTuition,
+  winterCampToday,
 } from "@/lib/content/winterCamp";
+import { RegisterCta } from "@/components/RegisterCta";
 import { faqSchema, jsonLd } from "@/lib/schema";
-import { noArrow } from "@/lib/label";
 
 // Section 1 of the "Winter Break Camp Page — Build Specification". The title
 // is absolute: it carries its own brand suffix.
 const { seo } = WINTER_CAMP_CONTENT;
 
-export const metadata: Metadata = {
-  title: { absolute: seo.title },
-  description: seo.description,
-  alternates: { canonical: seo.canonical },
-  openGraph: {
-    type: "website",
-    siteName: "Coconut Grove Sailing Club Instructional Center",
-    title: seo.title,
-    description: seo.description,
-    url: seo.canonical,
-    images: [{ url: seo.ogImage }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: seo.title,
-    description: seo.description,
-    images: [seo.ogImage],
-  },
-};
+export function generateMetadata(): Metadata {
+  const { description } = winterCampToday();
+  return {
+    title: { absolute: seo.title },
+    description,
+    alternates: { canonical: seo.canonical },
+    openGraph: {
+      type: "website",
+      siteName: "Coconut Grove Sailing Club Instructional Center",
+      title: seo.title,
+      description,
+      url: seo.canonical,
+      images: [{ url: seo.ogImage }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description,
+      images: [seo.ogImage],
+    },
+  };
+}
 
 const ORG = "Coconut Grove Sailing Club Instructional Center";
 
 /** Section 6, block one: the three sessions as an ItemList of EducationEvent. */
-function sessionsSchema() {
+function sessionsSchema(items: ReturnType<typeof winterCampToday>["items"], canRegister: boolean) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Winter Break Sailing Camp 2026",
-    itemListElement: WINTER_CAMP_CONTENT.sessions.items.map((session, i) => ({
+    itemListElement: items.map((session, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
@@ -71,29 +75,32 @@ function sessionsSchema() {
           url: WINTER_CAMP_CONTENT.registrationUrl,
           price: String(session.tuition),
           priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
+          availability: canRegister
+            ? "https://schema.org/InStock"
+            : "https://schema.org/SoldOut",
         },
       },
     })),
   };
 }
 
-function RegisterButton() {
+function RegisterButton({ open }: { open: boolean }) {
   const { registrationUrl, sessions } = WINTER_CAMP_CONTENT;
   return (
-    <a
-      href={registrationUrl}
+    <RegisterCta
+      cta={
+        open
+          ? { label: sessions.ctaLabel, href: registrationUrl, external: true }
+          : { label: "Ask about the next camp", href: "/contact", external: false }
+      }
       className="btn-register winter-register"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {noArrow(sessions.ctaLabel)}
-    </a>
+    />
   );
 }
 
 export default function WinterCampPage() {
   const { hero, sessions, groups, day, bring, faq, contact } = WINTER_CAMP_CONTENT;
+  const today = winterCampToday();
 
   return (
     <>
@@ -106,19 +113,21 @@ export default function WinterCampPage() {
             <span className="sep">/</span> {hero.breadcrumbCurrent}
           </p>
           <h1>{hero.h1}</h1>
-          <p className="subhead">{hero.subhead}</p>
+          <p className="subhead">{today.subhead}</p>
         </div>
       </section>
 
       {/* Sessions and tuition */}
       <section className="panel" id="sessions">
         <div className="container">
-          <h2 className="section-headline">{sessions.headline}</h2>
-          <p className="intro-prose">{sessions.intro}</p>
+          <h2 className="section-headline">{today.headline}</h2>
+          <p className="intro-prose">{today.intro}</p>
 
-          <p className="section-eyebrow winter-label">{sessions.label}</p>
+          {today.items.length ? (
+            <p className="section-eyebrow winter-label">{sessions.label}</p>
+          ) : null}
           <div className="winter-sessions">
-            {sessions.items.map((session) => (
+            {today.items.map((session) => (
               <article key={session.name} className="course-card">
                 <div className="course-card-inner">
                   <p className="winter-session-name">{session.name}</p>
@@ -131,8 +140,8 @@ export default function WinterCampPage() {
           </div>
 
           <p className="camp-hero-cta winter-cta">
-            <RegisterButton />
-            <span className="winter-cta-note">{sessions.ctaNote}</span>
+            <RegisterButton open={today.canRegister} />
+            <span className="winter-cta-note">{today.ctaNote}</span>
           </p>
         </div>
       </section>
@@ -195,7 +204,7 @@ export default function WinterCampPage() {
         <div className="container">
           <h2 className="section-headline">{faq.headline}</h2>
           <div className="faq-accordion winter-faq">
-            {faq.items.map((item) => (
+            {today.faq.map((item) => (
               <details key={item.question} className="faq-item">
                 <summary>
                   <h3 className="faq-q">{item.question}</h3>
@@ -218,7 +227,7 @@ export default function WinterCampPage() {
             <a href={contact.phoneHref}>{contact.phoneText}</a>
           </p>
           <p className="camp-hero-cta winter-cta">
-            <RegisterButton />
+            <RegisterButton open={today.canRegister} />
           </p>
           <p className="winter-updated">
             Last updated{" "}
@@ -229,17 +238,21 @@ export default function WinterCampPage() {
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(sessionsSchema()) }}
-      />
+      {today.items.length ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLd(sessionsSchema(today.items, today.canRegister)),
+          }}
+        />
+      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           // FAQPage is a WebPage, so it can carry the dateModified the
           // specification asks for; the ItemList type cannot.
           __html: jsonLd({
-            ...faqSchema(faq.items),
+            ...faqSchema(today.faq),
             dateModified: WINTER_CAMP_LAST_UPDATED.iso,
           }),
         }}

@@ -29,7 +29,7 @@ export const PROGRAMS_INDEX_CONTENT = {
       {
         href: "/programs/camps-coaching",
         mediaClass: "camps",
-        eyebrow: "Fall enrollment open",
+        eyebrow: "Ages 6 and up",
         title: "Youth Sailing",
         line: "Holiday camps, discovery weeks, private coaching. The entry point, and the way to keep sailing through every break.",
       },
