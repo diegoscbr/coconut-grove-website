@@ -3,17 +3,23 @@
 // is the specification's, verbatim, except where a comment says otherwise.
 //
 // The URL is permanent (/winter-camp, never /winter-camp-2026). Each January the
-// specification has the dates and prices replaced in place: edit `sessions`,
-// the FAQ answers that repeat them, and `lastUpdated` together. The build
+// specification has the dates and prices replaced in place: edit lib/seasons.ts,
+// `SESSIONS`, the FAQ answers and `lastUpdated` together. The build
 // checks the first two agree (see assertSessionsInCopy below).
 //
 // Single source of truth — edit this file to change the page's copy.
 
-export const WINTER_CAMP_REGISTRATION_URL =
-  "https://theclubspot.com/register/camp/euGCmzrjBY/class";
+import {
+  WINTER_1,
+  WINTER_2,
+  WINTER_CAMP_URL,
+  canRegister,
+  formatDates,
+  hasEnded,
+} from "@/lib/seasons";
 
 /** Shown on the page and sent as dateModified. Bump on every edit. */
-export const WINTER_CAMP_LAST_UPDATED = { iso: "2026-10-18", text: "October 18, 2026" };
+export const WINTER_CAMP_LAST_UPDATED = { iso: "2026-12-27", text: "December 27, 2026" };
 
 export type WinterSession = {
   name: string;
@@ -30,29 +36,29 @@ const SESSIONS: WinterSession[] = [
   {
     name: "Session 1",
     schemaName: "Winter Break Sailing Camp - Session 1",
-    dates: "December 21–24, 2026",
-    startDate: "2026-12-21",
-    endDate: "2026-12-24",
+    dates: `${formatDates(WINTER_1)}, 2026`,
+    startDate: WINTER_1.start,
+    endDate: WINTER_1.end,
     tuition: 425,
     note: "Four days, Monday through Thursday.",
   },
   {
     name: "Session 2",
     schemaName: "Winter Break Sailing Camp - Session 2",
-    dates: "December 28–31, 2026",
-    startDate: "2026-12-28",
-    endDate: "2026-12-31",
+    dates: `${formatDates(WINTER_2)}, 2026`,
+    startDate: WINTER_2.start,
+    endDate: WINTER_2.end,
     tuition: 425,
     note: "Four days, Monday through Thursday.",
   },
   {
-    name: "Session 3",
+    name: "Both sessions",
     schemaName: "Winter Break Sailing Camp - Both Sessions",
-    dates: "December 21–31, 2026",
-    startDate: "2026-12-21",
-    endDate: "2026-12-31",
+    dates: `${formatDates({ start: WINTER_1.start, end: WINTER_2.end })}, 2026`,
+    startDate: WINTER_1.start,
+    endDate: WINTER_2.end,
     tuition: 800,
-    note: "Both sessions, eight days on the water. Saves $50 over booking them separately.",
+    note: "Eight days on the water. Saves $50 over booking them separately.",
   },
 ];
 
@@ -123,8 +129,10 @@ export function formatTuition(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
 }
 
+export const WINTER_SESSION_PRICE = formatTuition(SESSIONS[0].tuition);
+
 export const WINTER_CAMP_CONTENT = {
-  registrationUrl: WINTER_CAMP_REGISTRATION_URL,
+  registrationUrl: WINTER_CAMP_URL,
   seo: {
     title: "Winter Break Sailing Camp in Miami | Coconut Grove Sailing Club",
     description:
@@ -208,4 +216,70 @@ export const WINTER_CAMP_CONTENT = {
   },
 };
 
-export type WinterCampContent = typeof WINTER_CAMP_CONTENT;
+
+type Faq = { question: string; answer: string };
+
+function replaceAnswers(answers: Record<string, string | null>): Faq[] {
+  return FAQ.flatMap((item) => {
+    const answer = answers[item.question];
+    if (answer === null) return [];
+    return [answer === undefined ? item : { ...item, answer }];
+  });
+}
+
+/**
+ * The page's dated copy for today. While both sessions are ahead or running it
+ * is the specification's wording. After that, sessions that ended are removed.
+ */
+export function winterCampToday(now: number = Date.now()) {
+  const { hero, sessions, seo } = WINTER_CAMP_CONTENT;
+  const base = {
+    description: seo.description,
+    subhead: hero.subhead,
+    headline: sessions.headline,
+    intro: sessions.intro,
+    items: sessions.items,
+    ctaNote: sessions.ctaNote,
+    faq: FAQ as Faq[],
+    canRegister: canRegister(WINTER_1, now) || canRegister(WINTER_2, now),
+  };
+  const about = "Learn to sail Optis, teen sailing and windsurfing in Coconut Grove, Miami.";
+
+  if (hasEnded(WINTER_2, now)) {
+    return {
+      ...base,
+      description: `Winter break sailing camp for kids and teens ages 6-16 on Biscayne Bay. ${about}`,
+      subhead: "Ages 6 to 16 · on Biscayne Bay",
+      headline: "The 2026 Sessions Have Ended",
+      intro: "Contact us to ask about the next camp. The groups, camp day and packing list below are from the 2026 camp.",
+      items: [],
+      ctaNote: "",
+      faq: replaceAnswers({
+        "When is winter break camp?": "The 2026 sessions ended on December 31. Contact us to ask about the next camp.",
+        "How much does winter camp cost?": `In 2026, a four-day session was ${WINTER_SESSION_PRICE}.`,
+        "Can my child do just one week?": null,
+      }),
+    };
+  }
+
+  const ctaNote = base.canRegister ? "Registration is open on Clubspot." : "Registration is closed.";
+  if (hasEnded(WINTER_1, now)) {
+    return {
+      ...base,
+      description: `Four-day winter break sailing camp for kids and teens ages 6-16 on Biscayne Bay, December 28-31, 2026. ${about}`,
+      subhead: `Ages 6 to 16 · ${formatDates(WINTER_2)}, 2026 · on Biscayne Bay`,
+      headline: `One Session Left: ${formatDates(WINTER_2)}`,
+      intro:
+        "Winter break is a good time to try sailing for the first time, or to keep skills sharp between seasons. No experience is required. Campers are grouped by age and by what they want to sail, and spend the day on Biscayne Bay with our coaches.",
+      items: sessions.items.filter((session) => session.startDate === WINTER_2.start),
+      ctaNote,
+      faq: replaceAnswers({
+        "When is winter break camp?":
+          "One session is left: December 28 to 31, 2026. It runs Monday through Thursday, 8:30 AM drop-off to 3:30 PM pickup.",
+        "How much does winter camp cost?": `The four-day session is ${WINTER_SESSION_PRICE}. ${ctaNote}`,
+        "Can my child do just one week?": null,
+      }),
+    };
+  }
+  return base.canRegister ? base : { ...base, ctaNote };
+}

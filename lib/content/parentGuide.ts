@@ -16,7 +16,7 @@
 //   - coach-to-sailor ratios (not needed)
 //   - safety boat counts (not needed)
 //   - swim test language (none for now)
-import { FALL_YOUTH_CONTENT, FALL_YOUTH_REGISTRATION_URL } from "@/lib/content/fallYouth";
+import { FALL_YOUTH_CONTENT } from "@/lib/content/fallYouth";
 
 export type ComparisonRow = {
   program: string;
@@ -133,7 +133,6 @@ function buildComparison(): ComparisonRow[] {
 }
 
 export const PARENT_GUIDE_CONTENT = {
-  registrationUrl: FALL_YOUTH_REGISTRATION_URL,
   seo: {
     title: "A Parent's Guide to Youth Sailing | Coconut Grove Sailing Club",
     description:
@@ -159,7 +158,7 @@ export const PARENT_GUIDE_CONTENT = {
   comparison: {
     eyebrow: "Every program, side by side",
     headline: "Ages, days and fees.",
-    lead: "One table for the whole fall season, so you can compare without opening ten pages. Programs with more than one schedule option show a fee range; the exact options are on each program's section of the youth sailing page.",
+    lead: "These are the fall 2026 programs and prices. Programs with more than one schedule show a fee range. The youth sailing page lists the exact options.",
     columns: ["Program", "Ages", "Days / week", "Member", "Non-Member"],
     rows: buildComparison(),
     footnotes: [
@@ -173,7 +172,7 @@ export const PARENT_GUIDE_CONTENT = {
     eyebrow: "Ready when you are",
     headline: "Register, or just ask.",
     prose:
-      "If you know which program fits, registration is open now. If you are not sure, tell us your sailor's age and what they are curious about and we will point you at the right fit.",
+      "If you're not sure which program fits, tell us your sailor's age and interests and we'll suggest one.",
     registerLabel: "Register for fall youth sailing →",
     contactName: "Rosa Lamela",
     contactRole: "Director of Programs & Development",

@@ -8,7 +8,13 @@ import { noArrow } from "@/lib/label";
 // The newsletter band was removed 2026-10-09: its capture webhook was never
 // configured, so every signup 503d and was dropped. Restore with one revert
 // once NEWSLETTER_SHEET_WEBHOOK exists — and update /privacy in the same PR.
-export function Footer({ give }: { give: GiveButton }) {
+export function Footer({
+  give,
+  camp,
+}: {
+  give: GiveButton;
+  camp: { label: string; href: string } | null;
+}) {
   return (
     <footer className="site-footer" role="contentinfo">
       <div className="footer-sitemap">
@@ -76,6 +82,11 @@ export function Footer({ give }: { give: GiveButton }) {
                 <li>
                   <Link href="/programs/camps-coaching">Youth Sailing</Link>
                 </li>
+                {camp ? (
+                  <li>
+                    <Link href={camp.href}>{camp.label}</Link>
+                  </li>
+                ) : null}
                 <li>
                   <Link href="/programs/parent-guide">Parent Guide</Link>
                 </li>

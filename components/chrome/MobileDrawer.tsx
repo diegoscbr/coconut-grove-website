@@ -5,9 +5,15 @@ import { noArrow } from "@/lib/label";
 
 // Canonical mobile drawer, ported 1:1. Open/close is wired by SiteScripts via
 // the data-action / data-drawer-link attributes (same as the prototype).
-export function MobileDrawer({ give }: { give: GiveButton }) {
+export function MobileDrawer({
+  give,
+  camp,
+}: {
+  give: GiveButton;
+  camp: { label: string; href: string } | null;
+}) {
   return (
-    <div className="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div className="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
       <div className="mobile-drawer-head">
         <div className="wordmark">
           <Image
@@ -35,6 +41,9 @@ export function MobileDrawer({ give }: { give: GiveButton }) {
         <Link href="/" data-drawer-link>
           Home
         </Link>
+        <Link href="/register" data-drawer-link>
+          Register
+        </Link>
         <Link href="/about" data-drawer-link>
           About Us
         </Link>
@@ -54,6 +63,11 @@ export function MobileDrawer({ give }: { give: GiveButton }) {
         >
           Youth Sailing
         </Link>
+        {camp ? (
+          <Link href={camp.href} className="drawer-sub" data-drawer-link>
+            {camp.label}
+          </Link>
+        ) : null}
         <Link href="/programs/parent-guide" className="drawer-sub" data-drawer-link>
           Parent Guide
         </Link>

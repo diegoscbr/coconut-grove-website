@@ -8,7 +8,13 @@ import { noArrow } from "@/lib/label";
 
 // Canonical top nav, ported 1:1 from the hand-copied block in the prototype.
 // Active link is derived from the current path instead of a per-file .active.
-export function TopNav({ give }: { give: GiveButton }) {
+export function TopNav({
+  give,
+  camp,
+}: {
+  give: GiveButton;
+  camp: { label: string; href: string } | null;
+}) {
   const pathname = usePathname();
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -19,7 +25,6 @@ export function TopNav({ give }: { give: GiveButton }) {
         <Link
           href="/"
           className="wordmark"
-          aria-label="Coconut Grove Sailing Club Instructional Center, founded 1946"
         >
           <Image
             className="pen"
@@ -39,6 +44,12 @@ export function TopNav({ give }: { give: GiveButton }) {
             Home
           </Link>
           <Link
+            href="/register"
+            className={isActive("/register") ? "active" : undefined}
+          >
+            Register
+          </Link>
+          <Link
             href="/about"
             className={isActive("/about") ? "active" : undefined}
           >
@@ -55,6 +66,7 @@ export function TopNav({ give }: { give: GiveButton }) {
               <Link href="/programs/adult-sailing">Adult Sailing</Link>
               <Link href="/programs/race-team">Racing Teams</Link>
               <Link href="/programs/camps-coaching">Youth Sailing</Link>
+              {camp ? <Link href={camp.href}>{camp.label}</Link> : null}
               <Link href="/programs/parent-guide">Parent Guide</Link>
               <Link href="/camp-policies">Camp Policies</Link>
             </div>
@@ -86,6 +98,8 @@ export function TopNav({ give }: { give: GiveButton }) {
         <button
           className="topnav-burger"
           aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
           data-action="open-drawer"
           type="button"
         >

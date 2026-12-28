@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { PARENT_GUIDE_CONTENT } from "@/lib/content/parentGuide";
 import Link from "next/link";
+import { RegisterCta } from "@/components/RegisterCta";
+import { fallCta, fallLine } from "@/lib/seasons";
 import { Rich } from "@/components/Rich";
 import { noArrow } from "@/lib/label";
 
 export const metadata: Metadata = PARENT_GUIDE_CONTENT.seo;
 
 export default function ParentGuidePage() {
-  const { hero, intro, comparison, next, registrationUrl } =
-    PARENT_GUIDE_CONTENT;
+  const { hero, intro, comparison, next } = PARENT_GUIDE_CONTENT;
 
   return (
     <>
@@ -41,7 +42,9 @@ export default function ParentGuidePage() {
         <div className="container">
           <p className="section-eyebrow">{comparison.eyebrow}</p>
           <h2 className="section-headline">{comparison.headline}</h2>
-          <p className="intro-prose">{comparison.lead}</p>
+          <p className="intro-prose">
+            {fallLine()}. {comparison.lead}
+          </p>
 
           <div className="compare-wrap">
             <table className="compare-table">
@@ -92,14 +95,7 @@ export default function ParentGuidePage() {
           <h2 className="section-headline">{next.headline}</h2>
           <p className="intro-prose">{next.prose}</p>
           <p style={{ marginTop: 20 }}>
-            <a
-              href={registrationUrl}
-              className="btn-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {noArrow(next.registerLabel)}
-            </a>
+            <RegisterCta cta={fallCta(next.registerLabel)} className="btn-primary" />
           </p>
           <p className="intro-prose" style={{ marginTop: 20 }}>
             <b>{next.contactName}</b>, {next.contactRole}

@@ -3,8 +3,7 @@
 // Rendered by components/FallYouth2026.tsx on /programs/camps-coaching.
 // Single source of truth — edit this file to change the page's copy.
 
-export const FALL_YOUTH_REGISTRATION_URL =
-  "https://theclubspot.com/register/camp/fa7vTl77ap/class";
+// Season dates and the registration link live in lib/seasons.ts.
 
 export type FallYouthProgram = {
   name: string;
@@ -18,11 +17,10 @@ export type FallYouthProgram = {
 };
 
 export const FALL_YOUTH_CONTENT = {
-  registrationUrl: FALL_YOUTH_REGISTRATION_URL,
   seo: {
     title: "Youth Sailing Lessons & Camps in Miami | Coconut Grove Sailing",
     description:
-      "Kids & teens learn to sail on Biscayne Bay — Optimist lessons, after-school sailing, windsurfing & racing in Coconut Grove, Miami. Ages 6+. Fall 2026.",
+      "Kids & teens learn to sail on Biscayne Bay — Optimist lessons, after-school sailing, windsurfing & racing in Coconut Grove, Miami. Ages 6+.",
   },
   hero: {
     breadcrumbHomeLabel: "Home",
@@ -37,13 +35,8 @@ export const FALL_YOUTH_CONTENT = {
   },
   header: {
     title: "2026 Fall Youth Sailing",
-    dateChip: "August 29 – December 13",
     ctaLabel: "Register for Fall Youth Sailing →",
     ctaNote: "Registration is handled on Clubspot — opens in a new tab.",
-    // Winter Break Camp build specification, Section 7: link /youth-sailing to
-    // /winter-camp with the anchor "Winter Camp" or "Winter Break Camp".
-    winterCampLabel: "Winter Break Camp →",
-    winterCampHref: "/winter-camp",
     // Ours, not the client's: first-time parents land here, so point them at
     // the side-by-side comparison of every youth program.
     parentGuideLabel: "New to the club? Compare every youth program in the parent guide",

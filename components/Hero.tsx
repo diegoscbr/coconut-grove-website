@@ -9,7 +9,6 @@ export type HeroData = {
   subheadEmphasis?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
-  ctaNote?: string | null;
   ctaSecondaryLabel?: string | null;
   ctaSecondaryHref?: string | null;
   posterUrl?: string | null;
@@ -20,7 +19,13 @@ export type HeroData = {
  * Renders the homepage hero. The markup + classNames are a 1:1 port of
  * prototype/index.html; the design lives entirely in globals.css.
  */
-export function Hero({ hero }: { hero: HeroData | null | undefined }) {
+export function Hero({
+  hero,
+  notes,
+}: {
+  hero: HeroData | null | undefined;
+  notes: { text: string; href: string }[];
+}) {
   if (!hero) return null;
 
   const videoUrl = toPlayableVideoUrl(hero.videoUrl ?? null);
@@ -71,7 +76,13 @@ export function Hero({ hero }: { hero: HeroData | null | undefined }) {
                 </a>
               )}
             </div>
-            {hero.ctaNote && <p className="hero-cta-note">{hero.ctaNote}</p>}
+            <ul className="hero-cta-note">
+              {notes.map((note) => (
+                <li key={note.href}>
+                  <a href={note.href}>{note.text}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

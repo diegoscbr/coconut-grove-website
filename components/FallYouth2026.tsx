@@ -4,7 +4,9 @@ import {
   FALL_YOUTH_CONTENT,
   type FallYouthProgram,
 } from "@/lib/content/fallYouth";
+import { RegisterCta } from "@/components/RegisterCta";
 import { noArrow } from "@/lib/label";
+import { FALL, canRegister, fallCta, fallLine, formatDates, openCampSessions } from "@/lib/seasons";
 
 /**
  * 2026 Fall Youth Sailing — the full body of the Youth Sailing page.
@@ -51,7 +53,6 @@ function ProgramCards({ programs }: { programs: readonly FallYouthProgram[] }) {
 
 export function FallYouth2026() {
   const {
-    registrationUrl,
     header,
     familyNote,
     pathwayImage,
@@ -63,6 +64,8 @@ export function FallYouth2026() {
     registration,
     contact,
   } = FALL_YOUTH_CONTENT;
+  const open = canRegister(FALL);
+  const campDates = openCampSessions().map(formatDates).join(" and ");
 
   return (
     <>
@@ -73,26 +76,21 @@ export function FallYouth2026() {
         <span id="summer-camp" aria-hidden="true" />
         <div className="container">
           <div className="camp-hero">
-            <h2 className="camp-hero-title">{header.title}</h2>
+            <h2 className="camp-hero-title">{open ? header.title : "Youth Sailing"}</h2>
             <div className="chips-row camp-hero-chips">
-              <span className="chip rust">{header.dateChip}</span>
+              <span className="chip rust">{open ? formatDates(FALL) : fallLine()}</span>
             </div>
             <p className="camp-hero-cta">
-              <a
-                href={registrationUrl}
-                className="btn-register"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {noArrow(header.ctaLabel)}
-              </a>
-              <small>{header.ctaNote}</small>
+              <RegisterCta cta={fallCta(header.ctaLabel)} className="btn-register" />
+              {open ? <small>{header.ctaNote}</small> : null}
             </p>
-            <p className="camp-hero-cta">
-              <Link href={header.winterCampHref} className="btn-light">
-                {noArrow(header.winterCampLabel)}
-              </Link>
-            </p>
+            {campDates ? (
+              <p className="camp-hero-cta">
+                <Link href="/winter-camp" className="btn-light">
+                  Winter Break Camp: {campDates}
+                </Link>
+              </p>
+            ) : null}
             <p className="camp-guide-link">
               <Link href={header.parentGuideHref} className="link-more">
                 {header.parentGuideLabel}
@@ -205,14 +203,7 @@ export function FallYouth2026() {
         <div className="container">
           <h2 className="section-headline">{registration.headline}</h2>
           <p className="camp-hero-cta">
-            <a
-              href={registrationUrl}
-              className="btn-register"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {noArrow(registration.ctaLabel)}
-            </a>
+            <RegisterCta cta={fallCta(registration.ctaLabel)} className="btn-register" />
           </p>
           <p className="section-sub">
             {contact.headline}
