@@ -8,13 +8,13 @@ export const CALENDAR_CONTENT = {
     breadcrumbCurrent: "Calendar",
     headline: "What's happening at CGSC",
     subhead:
-      "Regattas, training, open houses, and stories from the dock. ",
-    subheadEm: "Events and news, one place.",
+      "See our regattas, training sessions and open houses. ",
+    subheadEm: "Club news is here too.",
     locationChip: "Biscayne Bay · Coconut Grove",
   },
   embed: {
     eyebrow: "Schedule",
-    headline: "What's happening on the water.",
+    headline: "Event calendar",
     // Google Calendar drop-in: paste the embed URL here and the calendar
     // renders automatically. Get it from Google Calendar → Settings → (your
     // calendar) → "Integrate calendar" → copy the src="..." URL from the

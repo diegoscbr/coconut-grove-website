@@ -34,6 +34,10 @@ export function Hero({
 
   return (
     <section className="hero" aria-labelledby="hero-h">
+      {/* Shown instead of the video when a visitor asks for reduced motion. */}
+      {posterUrl && (
+        <div className="hero-still" style={{ backgroundImage: `url(${posterUrl})` }} />
+      )}
       {videoUrl && (
         <video
           className="hero-video"

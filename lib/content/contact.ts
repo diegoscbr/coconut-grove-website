@@ -16,7 +16,7 @@ export const CONTACT_CONTENT = {
   contacts: {
     eyebrow: "Who to reach",
     headline: "Instructional Center contacts.",
-    sub: "Coconut Grove Sailing Club Instructional Center. Reach the team directly and a coach will point you to the right program or course.",
+    sub: "Call or email us, and a coach will point you to the right program or course.",
     people: [
       {
         photo: "/assets/coaches/maru.jpg",

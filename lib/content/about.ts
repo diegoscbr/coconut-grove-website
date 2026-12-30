@@ -8,8 +8,8 @@ export const ABOUT_CONTENT = {
     breadcrumbCurrent: "About",
     headline: "About the Instructional Center",
     subheadPre: "Eighty years on Biscayne Bay. ",
-    subheadEm: "The story, the coaches, the standards.",
-    subheadPost: " One scroll covers the club.",
+    subheadEm: "Meet the coaches and read our history.",
+    subheadPost: "",
     locationChip: "Biscayne Bay · Coconut Grove",
   },
   subnav: {
@@ -83,29 +83,29 @@ export const ABOUT_CONTENT = {
   },
   heritage: {
     eyebrow: "Heritage",
-    headline: "A legacy born on Biscayne Bay.",
+    headline: "Founded on Biscayne Bay in 1946.",
     prose1:
-      "Founded in **1946** by a small group of passionate Miami sailors, the Coconut Grove Sailing Club began as little more than a dream and a shack. With no clubhouse or moorings, early members anchored their boats in the bay and operated entirely on **volunteer spirit**, united by a love for sailing, a deep connection to Biscayne Bay, and a commitment to community service.",
+      "A small group of Miami sailors founded the Coconut Grove Sailing Club in **1946**. They had a shack, but no clubhouse and no moorings. Early members anchored their boats in the bay, and **volunteers ran the club**. They loved sailing and Biscayne Bay, and they were committed to community service.",
     prose2:
-      "Their mission was simple but powerful: to create a **safe, welcoming space to teach sailing**, especially to children, and to organize regattas that brought the community together on the water.",
+      "They wanted to create a **safe, welcoming place to teach sailing**, especially to children. They also organized regattas to bring the community together on the water.",
     prose3:
-      "Today, CGSC has grown into a **world-renowned sailing hub** with a full-service mooring field and a reputation for excellence in instruction and racing. Thousands have learned to sail here, and whether you're hoisting your first sail or returning for another season, there's no better place to begin your journey than right here on the bay.",
+      "Today CGSC has a **full-service mooring field**, a sailing school and racing teams. Thousands of people have learned to sail here. We welcome first-time sailors and sailors returning for another season.",
   },
   mission: {
     eyebrow: "The mission",
     headline: "Sailors at every level.",
     prose1:
-      "As a nonprofit organization dedicated to championing the sport of sailing, we are committed to **advancing the sport and expanding its accessibility** by delivering exceptional, standards-based instruction at every level. We are passionately devoted to welcoming new sailors, preserving Coconut Grove's rich sailing tradition, and driven to delivering instruction that meets the **highest national standards** for safety, instruction and seamanship.",
+      "We are a nonprofit that works to **advance the sport of sailing and open it to more people**. We welcome new sailors and preserve Coconut Grove's sailing tradition. We teach every level to the **highest national standards** for safety, instruction and seamanship.",
     prose2:
-      "The CGSC Instructional Center exists to take a sailor at any level, of any age, and **move them up the ladder**. Sometimes that ladder ends at a Friday-night cruise; sometimes at an Olympic campaign. The slope between those two outcomes is what we coach.",
+      "The CGSC Instructional Center takes sailors of any level and any age and **helps them reach the next level**. Some want to sail a Friday-night cruise. Some want to run an Olympic campaign. We coach both.",
     prose3:
-      "We don't separate programs by ambition; we separate them by stage. **The Racing Teams feed the High Performance Center. Youth Sailing feeds the Racing Teams. Adult Sailing parallels the whole ladder**: same coaches, same standards, different pace.",
+      "We group programs by stage. **Youth Sailing leads to the Racing Teams, and the Racing Teams lead to the High Performance Center.** Adult Sailing has the same coaches and standards, at a different pace.",
   },
   inquiry: {
     eyebrow: "Come see the dock",
-    headline: "Open houses, drop-ins, demo sails.",
-    sub: "Open houses are scheduled regularly; demo sails are by appointment. Eighty years tells you what we've been; come see what we're doing now.",
-    ctaLabel: "Visit / Inquire →",
+    headline: "Open houses, drop-ins and demo sails.",
+    sub: "We schedule open houses regularly. Demo sails are by appointment.",
+    ctaLabel: "Ask about a visit →",
     ctaHref: "/contact",
   },
 };

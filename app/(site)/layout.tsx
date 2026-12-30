@@ -3,7 +3,7 @@ import { Footer } from "@/components/chrome/Footer";
 import { MobileDrawer } from "@/components/chrome/MobileDrawer";
 import { StickyCTA } from "@/components/chrome/StickyCTA";
 import { SiteScripts } from "@/components/SiteScripts";
-import { campLink } from "@/lib/seasons";
+import { campLink, registerTargets } from "@/lib/seasons";
 import { giveButton } from "@/lib/giveMiamiDay";
 
 // Hourly ISR so the Give Miami Day button and campaign copy switch off on
@@ -33,7 +33,7 @@ export default function SiteLayout({
       <TopNav give={give} camp={camp} />
       <main id="main">{children}</main>
       <Footer give={give} camp={camp} />
-      <StickyCTA give={give} />
+      <StickyCTA give={give} registerTargets={registerTargets()} />
       <MobileDrawer give={give} camp={camp} />
       <SiteScripts />
     </>

@@ -87,6 +87,8 @@ Combines D's territorial frame with C's heritage→now arc as a temporal layer.
 
 ## 5 · Brand identity (system D · CGSC modernized)
 
+> **Update, December 27, 2026:** Diego asked to drop the rust accent. The site now uses blue, white and gray. Light sections use `#4E4ACF`, dark sections use `#B7B5E8`, and buttons are navy or white. Rust references below are historical.
+
 **Palette**
 
 | Role | Hex | Notes |
