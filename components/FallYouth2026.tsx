@@ -78,15 +78,18 @@ export function FallYouth2026() {
           <div className="camp-hero">
             <h2 className="camp-hero-title">{open ? header.title : "Youth Sailing"}</h2>
             <div className="chips-row camp-hero-chips">
-              <span className="chip rust">{open ? formatDates(FALL) : fallLine()}</span>
+              <span className="chip accent">{open ? formatDates(FALL) : fallLine()}</span>
             </div>
             <p className="camp-hero-cta">
-              <RegisterCta cta={fallCta(header.ctaLabel)} className="btn-register" />
+              <RegisterCta
+                cta={fallCta(header.ctaLabel)}
+                className={open ? "btn-register" : "btn-ghost"}
+              />
               {open ? <small>{header.ctaNote}</small> : null}
             </p>
             {campDates ? (
               <p className="camp-hero-cta">
-                <Link href="/winter-camp" className="btn-light">
+                <Link href="/winter-camp" className={open ? "btn-ghost" : "btn-light"}>
                   Winter Break Camp: {campDates}
                 </Link>
               </p>
