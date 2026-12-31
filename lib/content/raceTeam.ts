@@ -22,55 +22,55 @@ export const RACE_TEAM_CONTENT = {
   ],
   intro: {
     eyebrow: "The Racing Teams",
-    headline: "A pipeline, not a program.",
+    headline: "Youth racing on Biscayne Bay.",
     prose1:
-      "The CGSC Racing Teams are the **competitive spine of the Instructional Center**. Sailors enter as juniors, develop through fleet racing on Biscayne Bay, and exit into college, national, or Olympic-track competition. Four rungs, one ladder, the same coaches all the way up.",
-    prose2: `We race **30+ regattas a season**: Miami, the Keys, the Bahamas, and the regatta circuits that feed US Sailing's youth and college pipelines. The High Performance Center, **Director-led by Maru Urban**, sits at the top of the ladder as the next chapter, for the sailor who is no longer asking "should I race?" but "how far can I take this?"`,
+      "The CGSC Racing Teams are the **Instructional Center's competitive program**. Sailors join as juniors and race in fleets on Biscayne Bay. They go on to college, national or Olympic-track competition. The same coaches work with them at every stage.",
+    prose2: `We race **more than 30 regattas a season** in Miami, the Keys and the Bahamas, and on the circuits that lead to US Sailing's youth and college programs. **Maru Urban directs the High Performance Center**, our top level. It is for sailors who already race and want to go as far as they can.`,
   },
   bay: {
     eyebrow: "The Bay",
-    headline: "Year-round water, year-round training.",
+    headline: "We train all year.",
     prose1:
-      "Biscayne Bay gives us **365 sailable days**, water that averages **76°F**, and no off-season. The same chop that produced David Hughes runs the same line today, every week of the year.",
+      "Biscayne Bay has **365 sailable days**, water that averages **76°F**, and no off-season. David Hughes trained on this water.",
     prose2Pre:
-      "Our home dock at 2990 S. Bayshore Drive is a short reach from the windward marks of every major South Florida regatta. Racing Teams practice on the same water we race on. There is no ",
-    prose2Em: "training pond",
-    prose2Post: ".",
+      "Our home dock at 2990 S. Bayshore Drive is a short sail from the racecourses of every major South Florida regatta. The Racing Teams practice on the same water they race on.",
+    prose2Em: "",
+    prose2Post: "",
   },
   methodology: {
     eyebrow: "Methodology",
     headline: "How we coach.",
     intro:
-      "CGSC's Racing Teams method rests on **five fundamentals**. They aren't slogans. They are how every practice, every debrief, and every regatta brief is structured.",
+      "Our coaches use **five principles** to plan every practice, debrief and regatta brief.",
     methods: [
       {
-        text: "**Watermanship first.** Reading the Bay (wind clocks, tide shifts, current eddies) comes before tactics. The boat follows if the water doesn't surprise you.",
+        text: "**Watermanship first.** We teach sailors to read wind shifts, tides and currents before we teach tactics.",
       },
       {
-        text: "**Coach the sailor, not the rule book.** Every sailor's path is different. We adjust the rig, the goals, and the pressure to who's actually in the boat.",
+        text: "**Coach the sailor.** We adjust the rig, the goals and the pressure for each sailor.",
       },
       {
-        text: "**Race the curriculum.** Tactics aren't chalkboard exercises. From a first regatta to Olympic trials, racing is how we teach.",
+        text: "**Learn by racing.** Sailors learn tactics in races, from a first regatta to Olympic trials.",
       },
       {
-        text: "**Results in the boat.** Talk is for the dock. Wins, fleet-relative finishes, position improvements. We measure where it counts.",
+        text: "**Measure results.** We track wins, finishes against the fleet, and gains in position.",
       },
       {
-        text: "**The best still trim sails.** Olympic medalists drill the basics. So do our juniors. Mastery is a return, not an arrival.",
+        text: "**Repeat the basics.** Olympic medalists drill the basics, and so do our juniors.",
       },
     ],
   },
   pathway: {
     eyebrow: "The Pathway",
-    headline: "Four rungs, one ladder.",
-    sub: "Click a rung to see where it leads: ages, training cadence, fleet, and what comes next. Default: Race.",
+    headline: "The four stages.",
+    sub: "Choose a stage to see the ages and what sailors do.",
     activeRung: "race",
     rungs: [
       {
         rung: "discover",
         name: "Discover",
         age: "Age 6–9",
-        desc: "First time on the water. Optimist dinghies, calm Bay days, learning by playing. The dock becomes a familiar place; sailing becomes a thing you do.",
+        desc: "This is a sailor's first time on the water. They sail Optimist dinghies on calm days and learn by playing.",
         img: "/assets/pathway/discover.jpg",
         tint: "#1A3A8A",
       },
@@ -78,7 +78,7 @@ export const RACE_TEAM_CONTENT = {
         rung: "develop",
         name: "Develop",
         age: "Age 10–13",
-        desc: "Sailors take ownership of the boat. Tactics, weather, first overnight regattas. The transition from \"sailing class\" to \"I am a sailor.\"",
+        desc: "Sailors take charge of their own boat. They learn tactics and weather, and travel to their first overnight regattas.",
         img: "/assets/pathway/develop.jpg",
         tint: "#2A5179",
       },
@@ -86,7 +86,7 @@ export const RACE_TEAM_CONTENT = {
         rung: "race",
         name: "Race",
         age: "Age 14–18",
-        desc: "Where the team years pay off. Sailors take the skills built on the Racing Teams to national and international regattas, representing the club and the United States, and coming home with results.",
+        desc: "Sailors race in national and international regattas. They represent the club and the United States.",
         img: "/assets/pathway/race.jpg",
         tint: "#0F2660",
       },
@@ -94,7 +94,7 @@ export const RACE_TEAM_CONTENT = {
         rung: "beyond",
         name: "Beyond",
         age: "After the program",
-        desc: "Sailors leave the program with the skills to compete at the highest levels of the sport, should they choose to. And with the club's history of hosting major international and Olympic-class events, that level of racing happens on their home waters.",
+        desc: "Sailors leave the program with the skills to compete at the highest levels of the sport if they choose to. The club has hosted major international and Olympic-class events, so sailors can see that level of racing on Biscayne Bay.",
         img: "/assets/pathway/beyond.jpg",
         tint: "#142A66",
         link: {
@@ -110,16 +110,16 @@ export const RACE_TEAM_CONTENT = {
     headlineEm: "every level",
     headlinePost: " of the sport.",
     prose1:
-      "The Racing Teams' coaching staff has seen every level of the sport (youth fleets, college nationals, World Sailing circuits and Olympic campaigns) and coaches on the same waters our sailors race.",
+      "Our racing coaches have worked with youth fleets, college nationals, World Sailing circuits and Olympic campaigns. They coach on the same water our sailors race on.",
     prose2:
-      "We don't rotate coaches by program. **The same staff that runs the Racing Teams also coaches the High Performance Center.** Continuity from a sailor's first regatta through their last is the point.",
+      "**The same staff coaches the Racing Teams and the High Performance Center.** A sailor keeps the same coaches from the first regatta to the last.",
     rosterLabel: "Meet the coaches →",
     rosterHref: "/about#coaches",
   },
   regattas: {
     eyebrow: "Selected regattas",
     headline: "Where we race.",
-    sub: "A slice of the 30+ regatta season. See the full calendar for everything else. Racing Teams sailors typically compete in 12–18 events per year.",
+    sub: "These are a few of the more than 30 regattas we race each season. A Racing Teams sailor usually enters 12 to 18 a year. The calendar lists the rest.",
     cards: [
       {
         datePre: "April 10–12, 2026",
@@ -159,11 +159,11 @@ export const RACE_TEAM_CONTENT = {
     items: [
       {
         q: "Who are the Racing Teams for?",
-        a: "Sailors ages 10–18 who want to compete. Entry is by tryout, but we hold an open practice each season, so anyone interested can come sail with the team and find out if it's the right fit before committing.",
+        a: "Sailors ages 10–18 who want to compete. Entry is by tryout. We hold an open practice each season, so sailors can try the team before committing.",
       },
       {
         q: "What boats do you sail?",
-        a: "Optimist for younger juniors. 420 and Laser through the Race rung. High Performance Center sailors campaign Olympic-class equipment (49er, ILCA, FX) and travel boats where the campaign requires it.",
+        a: "Younger juniors sail the Optimist. Sailors move to the 420 and the Laser through the Race stage. High Performance Center sailors sail Olympic-class boats such as the 49er, ILCA and FX, and travel boats when a campaign needs them.",
       },
       {
         q: "How does year-round training work?",
@@ -171,15 +171,15 @@ export const RACE_TEAM_CONTENT = {
       },
       {
         q: "How is it different from the Junior Academy?",
-        a: "There is no separate Junior Academy. The Racing Teams are the junior development program at CGSC. Every sailor enters here. Younger and entry-level sailors start on the Discover and Develop rungs; the Youth Sailing program offers casual or seasonal alternatives.",
+        a: "There is no separate Junior Academy. The Racing Teams are the junior development program at CGSC. Every racing sailor starts here. Younger and newer sailors start in the Discover and Develop stages. The Youth Sailing program is for casual or seasonal sailing.",
       },
       {
         q: "Can my child try before committing?",
-        a: "Yes. Open practices happen multiple times a season, and we run discovery weeks during school breaks. Use the inquiry form below and Maru or Rosa will be in touch.",
+        a: "Yes. Open practices happen multiple times a season, and we run discovery weeks during school breaks. Contact us and Maru or Rosa will reply.",
       },
       {
         q: "What's the path beyond CGSC?",
-        a: "College sailing recruitment, US Sailing youth and senior teams, and beyond the program, Olympic and professional campaigns. The High Performance Center is built specifically to shepherd this transition.",
+        a: "Sailors can go on to college sailing, US Sailing youth and senior teams, and Olympic or professional campaigns. The High Performance Center prepares them for that step.",
       },
     ],
   },
@@ -194,7 +194,7 @@ export const RACE_TEAM_CONTENT = {
   inquiry: {
     eyebrow: "Join the team",
     headline: "Ready to race?",
-    sub: "Tell us a bit about the sailor and a coach will be in touch within two days. Open practices and discovery weeks are scheduled regularly, and we'll find the right entry point.",
+    sub: "Tell us about the sailor and a coach will reply within two days. We schedule open practices and discovery weeks regularly.",
     ctaLabel: "Contact us to get started →",
     ctaHref: "/contact",
   },

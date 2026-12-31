@@ -7,6 +7,11 @@
 
 export type FallYouthProgram = {
   name: string;
+  /** Ages as the club states them in the descriptions and FAQ below. */
+  minAge: number;
+  maxAge?: number;
+  /** Days per week. Typed, not parsed: "Saturdays or Sundays" is one day. */
+  days: string;
   description?: string;
   options: {
     label?: string;
@@ -73,6 +78,9 @@ export const FALL_YOUTH_CONTENT = {
     programs: [
       {
         name: "Discover Opti Sailing",
+        minAge: 6,
+        maxAge: 12,
+        days: "1",
         description:
           "A relaxed, once-a-week introduction for children trying sailing for the first time — the perfect way to find out whether they love being on the water, with no experience needed. They'll sail the Optimist, the boat nearly every young sailor in the world learns on, and pick up the basics: steering, tacking, sail trim, points of sail, and rigging.",
         options: [
@@ -84,6 +92,9 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "After School Opti Sailing",
+        minAge: 6,
+        maxAge: 12,
+        days: "2",
         description:
           "For beginners who want to progress faster. With two practices a week instead of one, sailors get more time on the water and build their skills more quickly — learning steering, tacking, points of wind, sail trim, rigging, and docking, with two sailors to a boat. It's the fastest way to reach the Intermediate level, where they'll begin sailing solo.",
         options: [
@@ -95,6 +106,9 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "After School + Weekend Combo",
+        minAge: 6,
+        maxAge: 12,
+        days: "2",
         description:
           "Everything in After School Sailing, plus a longer weekend session. Where weekday practices move quickly, Saturdays offer a more relaxed pace with extra time both on land and on the water — and a little more room for fun.",
         options: [
@@ -106,6 +120,9 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "Intermediate Level Opti",
+        minAge: 6,
+        maxAge: 12,
+        days: "2",
         description:
           "These sailors are ready to sail solo and improve their boat handling skills. Proper tacking, upwind and downwind sailing, and a first introduction to sailing a triangle course all come into view as they begin to prepare for racing. This is where their understanding of how the wind affects their boat begins to make sense.",
         // Two schedule choices, not one schedule in two rows. The page
@@ -139,6 +156,8 @@ export const FALL_YOUTH_CONTENT = {
     programs: [
       {
         name: "Discover Windsurfing",
+        minAge: 6,
+        days: "1",
         description:
           "For those kids who want to find out if fun, fast and exciting on the water is for them. This class is for those sailors trying windsurfing for the first time.",
         options: [
@@ -150,6 +169,8 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "Learn to Windsurf",
+        minAge: 6,
+        days: "2",
         description:
           "For those ready to learn to windsurf. New sailors get comfortable on the board, find their balance, and learn to read the wind and steer — the foundation for everything that comes next. Child- and teen-friendly gear makes those first rides easier, so confidence builds fast. Ages 6+ welcome.",
         options: [
@@ -161,6 +182,8 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "Windsurfing Intermediate",
+        minAge: 6,
+        days: "2 or 3",
         description: "Choose the schedule:",
         options: [
           {
@@ -192,6 +215,8 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "Wing Foiling",
+        minAge: 9,
+        days: "1",
         description:
           "An exciting new addition to our program. Wing foiling offers speed, control, and a real sense of flight above the water — perfect for active sailors and newcomers alike. Helmets are required. Ages 9+ welcome.",
         options: [
@@ -203,6 +228,8 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "Wing Foil + Windsurf",
+        minAge: 9,
+        days: "2",
         description:
           "For those who want a taste of both exciting sports, we offer a two-day option:",
         options: [
@@ -216,6 +243,8 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "ILCA (Laser) Development",
+        minAge: 12,
+        days: "2",
         description:
           "For sailors ages 12+ who have outgrown the Opti, or teens just discovering the sport. The ILCA — long known as the Laser — is a 13-foot, one-person Olympic-class boat that rewards sailors ready for more speed and performance. Its adjustable rig grows with them, too: as they get taller and stronger, the boat adapts to match, making it one to sail for years rather than seasons. A complete boat is provided.",
         options: [
@@ -227,6 +256,8 @@ export const FALL_YOUTH_CONTENT = {
       },
       {
         name: "C420 Development",
+        minAge: 12,
+        days: "1 or 2",
         description:
           "The C420 is a two-person boat that's both fun to sail and rewarding to race with a partner aboard — and it's the boat of choice for high school and college teams across the country. Ideal for middle and high school students, with or without sailing experience. Ages 12+. A complete boat is provided.",
         options: [
@@ -249,6 +280,9 @@ export const FALL_YOUTH_CONTENT = {
     programs: [
       {
         name: "Home School Sailing",
+        minAge: 6,
+        maxAge: 17,
+        days: "1 or 2",
         description:
           "A growing program, and a wonderful way for home-school students to learn about wind, water, sailing, and windsurfing. Two three-hour morning sessions each week let sailors build lifelong skills while spending valuable time together. Our larger boats comfortably accommodate teens looking for adventure and camaraderie with kids their own age. Ages 6–17 welcome.",
         options: [

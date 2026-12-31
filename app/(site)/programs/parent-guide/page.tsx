@@ -46,7 +46,7 @@ export default function ParentGuidePage() {
             {fallLine()}. {comparison.lead}
           </p>
 
-          <div className="compare-wrap">
+          <div className="compare-wrap" tabIndex={0} role="region" aria-label="Program comparison table">
             <table className="compare-table">
               <caption className="sr-only">
                 Youth sailing programs compared by age range, days per week, and
@@ -63,9 +63,9 @@ export default function ParentGuidePage() {
               </thead>
               <tbody>
                 {comparison.rows.map((row) => (
-                  <tr key={row.program}>
-                    <th scope="row">{row.program}</th>
-                    <td>{row.ages}</td>
+                  <tr key={row.name}>
+                    <th scope="row">{row.name}</th>
+                    <td>{row.ageLabel}</td>
                     <td>{row.days}</td>
                     <td>{row.memberFee}</td>
                     <td>{row.nonMemberFee}</td>
